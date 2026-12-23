@@ -26,7 +26,7 @@
     { "status": 429, "bodyPath": "error.details.reason", "equals": "free_allowance_exhausted", "code": "quota" }
   ],
   "search": {
-    "verification": { "status": "unverified" },
+    "verification": { "status": "verified", "on": "2026-12-23", "runtimes": ["typescript", "python"], "note": "Every replayable search vector passed live in both runtimes (registry/conformance/live/tinyfish-2026-12-23.json); the two 429 vectors cannot be produced on demand and stay offline. Seen live: authors only with domain_type=research_paper, so one vector is replayed with it (conformance/live/overrides.json); x-ratelimit-limit, -remaining and -reset headers on every reply; date is sometimes relative (\"4 hours ago\")." },
     "request": {
       "method": "GET",
       "url": "https://api.search.tinyfish.ai",
