@@ -15,6 +15,14 @@
         ],
         "reason": "The vector's https://example.com/page is a 404 live (checked 2026-11-25); https://example.com/ serves 200, which the vector scripts."
       }
+    },
+    "tinyfish": {
+      "duplicate x-request-id headers give no request id": {
+        "options": {
+          "providerOptions": { "tinyfish": { "domain_type": "research_paper" } }
+        },
+        "reason": "TinySearch returns authors only for domain_type=research_paper (tinysearch/api/search.md), so no web replay can resolve the author path. The vector checks only the request id."
+      }
     }
   }
 }
