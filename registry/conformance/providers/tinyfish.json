@@ -86,6 +86,43 @@
       }
     },
     {
+      "name": "research_paper search sends domain_type and joins authors",
+      "call": "search",
+      "query": "attention is all you need",
+      "options": { "provider": "tinyfish", "providerOptions": { "tinyfish": { "domain_type": "research_paper" } } },
+      "responses": [
+        {
+          "status": 200,
+          "body": {
+            "query": "attention is all you need",
+            "results": [
+              {
+                "position": 1,
+                "site_name": "arxiv.org",
+                "title": "Paper",
+                "snippet": "Synthetic abstract.",
+                "url": "https://arxiv.org/abs/0000.00000",
+                "authors": ["A. Author", "B. Author"],
+                "venue": "Synthetic Venue",
+                "year": 2017
+              }
+            ],
+            "total_results": 1,
+            "page": 0
+          }
+        }
+      ],
+      "expect": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "https://api.search.tinyfish.ai?query=attention%20is%20all%20you%20need&domain_type=research_paper",
+            "body": null
+          }
+        ]
+      }
+    },
+    {
       "name": "429 with the free allowance exhausted maps to quota, not rate_limit",
       "call": "search",
       "query": "q",

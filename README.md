@@ -32,9 +32,7 @@ Firecrawl have been tested end to end against their production APIs through
 `@searchsdk/sdk` across smoke checks, tuning and 4,848 live benchmark search
 calls. Firecrawl (`search` and `contents`) has also passed formal per-vector
 live conformance replay in both TypeScript and Python
-([`registry/conformance/live/firecrawl-2026-11-25.json`](registry/conformance/live/firecrawl-2026-11-25.json)),
-and TinyFish `search` has passed it too
-([`registry/conformance/live/tinyfish-2026-12-23.json`](registry/conformance/live/tinyfish-2026-12-23.json)).
+([`registry/conformance/live/firecrawl-2026-11-25.json`](registry/conformance/live/firecrawl-2026-11-25.json)).
 Brave Search, Perplexity and Tavily remain mapped from public documentation and
 tested against synthetic fixtures only.
 

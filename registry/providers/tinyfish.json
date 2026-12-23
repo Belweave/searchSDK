@@ -6,6 +6,7 @@
   "specVersion": "2026-11-24",
   "sources": [
     { "url": "https://docs.tinyfish.ai/tinysearch/reference.md", "retrievedOn": "2026-11-24", "covers": "search parameters, response, status codes, rate limits, billing" },
+    { "url": "https://docs.tinyfish.ai/tinysearch/api/search.md", "retrievedOn": "2026-12-23", "covers": "search response fields: authors only for domain_type=research_paper" },
     { "url": "https://docs.tinyfish.ai/search-api.md", "retrievedOn": "2026-11-24", "covers": "search overview, date filter rules, daily allowance" },
     { "url": "https://docs.tinyfish.ai/tinyfetch/reference.md", "retrievedOn": "2026-11-25", "covers": "fetch request, response, per-URL errors, billing" },
     { "url": "https://docs.tinyfish.ai/error-codes.md", "retrievedOn": "2026-11-24", "covers": "error envelope" },
@@ -26,7 +27,7 @@
     { "status": 429, "bodyPath": "error.details.reason", "equals": "free_allowance_exhausted", "code": "quota" }
   ],
   "search": {
-    "verification": { "status": "verified", "on": "2026-12-23", "runtimes": ["typescript", "python"], "note": "Every replayable search vector passed live in both runtimes (registry/conformance/live/tinyfish-2026-12-23.json); the two 429 vectors cannot be produced on demand and stay offline. Seen live: authors only with domain_type=research_paper, so one vector is replayed with it (conformance/live/overrides.json); x-ratelimit-limit, -remaining and -reset headers on every reply; date is sometimes relative (\"4 hours ago\")." },
+    "verification": { "status": "unverified" },
     "request": {
       "method": "GET",
       "url": "https://api.search.tinyfish.ai",
