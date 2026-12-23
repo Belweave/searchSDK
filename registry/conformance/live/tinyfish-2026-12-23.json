@@ -3,7 +3,7 @@
   "provider": "tinyfish",
   "verifiedOn": "2026-12-23",
   "description": "Live conformance for TinyFish (bench verify): replayable vectors replayed against the live API through the TypeScript and Python runtimes. Statuses, checks, credits and rate-limit headers only; no response text.",
-  "note": "Run 1 replayed search and contents. Search resolved 7 of 8 paths: authors comes back only for domain_type=research_paper (tinysearch/api/search.md), and no vector requested it. Contents failed because its vector's example.com URLs are 404s live, while the vector scripts one page and one bot_blocked error, which cannot be produced on demand; contents stays unverified. A research_paper vector was then added, and run 2 replayed search only. The two 429 vectors stay offline. Both runs used a key on a TinyFish employee's account.",
+  "note": "Run 1 replayed search and contents. Search resolved 7 of 8 paths: authors comes back only for domain_type=research_paper (tinysearch/api/search.md), and no vector requested it. Contents failed because its vector's example.com URLs are 404s live, while the vector scripts one page and one bot_blocked error, which cannot be produced on demand; contents stays unverified. An intermediate search replay that put domain_type on the x-request-id vector through an override also passed; it is left out because that override was dropped for a dedicated research_paper vector, and run 2 replayed search with it. The two 429 vectors stay offline. Every run used a key on a TinyFish employee's account; a maintainer replay with another key would make this independent.",
   "credits": 0,
   "runs": [
     {

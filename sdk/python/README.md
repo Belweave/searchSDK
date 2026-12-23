@@ -30,8 +30,8 @@ runtime is on npm as
 Brave Search (`brave`, search only), Context.dev (`context`), Exa (`exa`),
 Firecrawl (`firecrawl`), Perplexity (`perplexity`), Tavily (`tavily`) and
 TinyFish (`tinyfish`). Each is described in `../../registry` and embedded in
-this package. Firecrawl (`search` and `contents`) is conformance-verified live
-in both Python and TypeScript; other endpoints remain marked `unverified` in
+this package. Firecrawl (`search` and `contents`) and TinyFish `search` are
+conformance-verified live in both Python and TypeScript; other endpoints remain marked `unverified` in
 the registry until their vectors pass live replay.
 Provider names are trademarks of their owners; searchSDK is not affiliated
 with any provider.

@@ -110,8 +110,9 @@ Keys come from each provider's documented environment variable (for example
 `EXA_API_KEY`) or are passed to the client. In the table above, `verified`
 means every replayable conformance vector has passed against the live API in
 both TypeScript and Python (`bench verify`); `unverified` means formal
-per-vector live conformance has not run yet (Exa, Context.dev and TinyFish have
-still been exercised live across smoke, tuning and 1,212+ benchmark calls each).
+per-vector live conformance has not passed yet (Exa, Context.dev and TinyFish
+`contents` have still been exercised live across smoke, tuning and 1,212+
+benchmark calls each).
 Provider names and logos are trademarks of their owners; searchSDK is not
 affiliated with or endorsed by any provider.
 

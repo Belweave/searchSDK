@@ -29,8 +29,8 @@ Brave Search (`brave`, search only), Context.dev (`context`), Exa (`exa`),
 Firecrawl (`firecrawl`), Perplexity (`perplexity`), Tavily (`tavily`) and
 TinyFish (`tinyfish`). Each is described in
 [`registry/`](https://github.com/Belweave/searchSDK/tree/main/registry) and
-embedded in this package. Firecrawl (`search` and `contents`) is
-conformance-verified live; Exa, Context.dev and TinyFish are live-tested in
+embedded in this package. Firecrawl (`search` and `contents`) and TinyFish
+`search` are conformance-verified live; Exa, Context.dev and TinyFish are live-tested in
 searchSDK Benchmarks; Brave Search, Perplexity and Tavily remain unverified
 against their live APIs. Provider names are trademarks of their owners;
 searchSDK is not affiliated with any provider.

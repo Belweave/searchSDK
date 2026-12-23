@@ -119,7 +119,28 @@
             "url": "https://api.search.tinyfish.ai?query=attention%20is%20all%20you%20need&domain_type=research_paper",
             "body": null
           }
-        ]
+        ],
+        "response": {
+          "provider": "tinyfish",
+          "results": [
+            {
+              "url": "https://arxiv.org/abs/0000.00000",
+              "title": "Paper",
+              "excerpts": ["Synthetic abstract."],
+              "publishedAt": null,
+              "author": "A. Author, B. Author",
+              "rank": 1,
+              "providerFields": { "position": 1, "siteName": "arxiv.org" }
+            }
+          ],
+          "cost": { "usd": 0, "estimated": true, "source": "computed" },
+          "requestId": null,
+          "latencyMs": 0,
+          "warnings": [],
+          "attempts": [
+            { "provider": "tinyfish", "outcome": "ok", "status": 200, "startMs": 0, "durationMs": 0, "billed": "yes", "cost": { "usd": 0, "estimated": true, "source": "computed" } }
+          ]
+        }
       }
     },
     {
