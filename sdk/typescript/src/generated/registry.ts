@@ -4856,6 +4856,11 @@ export const providers = deepFreeze<Readonly<Record<ProviderId, ProviderSpec>>>(
         "covers": "search parameters, response, status codes, rate limits, billing"
       },
       {
+        "url": "https://docs.tinyfish.ai/tinysearch/api/search.md",
+        "retrievedOn": "2026-12-23",
+        "covers": "search response fields: authors only for domain_type=research_paper"
+      },
+      {
         "url": "https://docs.tinyfish.ai/search-api.md",
         "retrievedOn": "2026-11-24",
         "covers": "search overview, date filter rules, daily allowance"
@@ -4912,7 +4917,13 @@ export const providers = deepFreeze<Readonly<Record<ProviderId, ProviderSpec>>>(
     ],
     "search": {
       "verification": {
-        "status": "unverified"
+        "status": "verified",
+        "on": "2026-12-23",
+        "runtimes": [
+          "typescript",
+          "python"
+        ],
+        "note": "Every replayable search vector passed live in both runtimes (registry/conformance/live/tinyfish-2026-12-23.json, run 2); the two 429 vectors cannot be produced on demand and stay offline. Seen live: authors only with domain_type=research_paper; x-ratelimit-limit, -remaining and -reset headers on every reply. Run by a TinyFish employee on their own account's key."
       },
       "request": {
         "method": "GET",

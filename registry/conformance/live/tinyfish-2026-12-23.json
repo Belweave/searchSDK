@@ -1,0 +1,1239 @@
+{
+  "schema": "live-conformance/1",
+  "provider": "tinyfish",
+  "verifiedOn": "2026-12-23",
+  "description": "Live conformance for TinyFish (bench verify): replayable vectors replayed against the live API through the TypeScript and Python runtimes. Statuses, checks, credits and rate-limit headers only; no response text.",
+  "note": "Run 1 replayed search and contents. Search resolved 7 of 8 paths: authors comes back only for domain_type=research_paper (tinysearch/api/search.md), and no vector requested it. Contents failed because its vector's example.com URLs are 404s live, while the vector scripts one page and one bot_blocked error, which cannot be produced on demand; contents stays unverified. An intermediate search replay that put domain_type on the x-request-id vector through an override also passed; it is left out because that override was dropped for a dedicated research_paper vector, and run 2 replayed search with it. The two 429 vectors stay offline. Every run used a key on a TinyFish employee's account; a maintainer replay with another key would make this independent.",
+  "credits": 0,
+  "runs": [
+    {
+      "schema": "live-conformance/1",
+      "provider": "tinyfish",
+      "at": "2026-12-23T15:47:59.882Z",
+      "mode": "live",
+      "runtimes": [
+        "typescript",
+        "python"
+      ],
+      "credits": 0,
+      "endpoints": [
+        {
+          "kind": "search",
+          "verified": false,
+          "passed": {
+            "typescript": false,
+            "python": false
+          },
+          "stopped": null,
+          "cases": [
+            {
+              "name": "search encodes a GET query with RFC 3986 unreserved characters only; runtime truncates to maxResults",
+              "class": "replay",
+              "runs": [
+                {
+                  "runtime": "typescript",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "999",
+                    "x-ratelimit-reset": "1798040640"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "request method",
+                      "ok": true
+                    },
+                    {
+                      "name": "request url",
+                      "ok": true
+                    },
+                    {
+                      "name": "request headers",
+                      "ok": true
+                    },
+                    {
+                      "name": "request body",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "call succeeded",
+                      "ok": true
+                    },
+                    {
+                      "name": "results returned",
+                      "ok": true,
+                      "soft": true,
+                      "detail": "2"
+                    },
+                    {
+                      "name": "request id",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                },
+                {
+                  "runtime": "python",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "998",
+                    "x-ratelimit-reset": "1798040640"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "request method",
+                      "ok": true
+                    },
+                    {
+                      "name": "request url",
+                      "ok": true
+                    },
+                    {
+                      "name": "request headers",
+                      "ok": true
+                    },
+                    {
+                      "name": "request body",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "call succeeded",
+                      "ok": true
+                    },
+                    {
+                      "name": "results returned",
+                      "ok": true,
+                      "soft": true,
+                      "detail": "2"
+                    },
+                    {
+                      "name": "request id",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "search date range becomes after_date and before_date",
+              "class": "replay",
+              "runs": [
+                {
+                  "runtime": "typescript",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "999",
+                    "x-ratelimit-reset": "1798040700"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "request method",
+                      "ok": true
+                    },
+                    {
+                      "name": "request url",
+                      "ok": true
+                    },
+                    {
+                      "name": "request body",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                },
+                {
+                  "runtime": "python",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "998",
+                    "x-ratelimit-reset": "1798040700"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "request method",
+                      "ok": true
+                    },
+                    {
+                      "name": "request url",
+                      "ok": true
+                    },
+                    {
+                      "name": "request body",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "429 with the free allowance exhausted maps to quota, not rate_limit",
+              "class": "scripted-failure",
+              "reason": "scripts HTTP 429, which cannot be produced on demand",
+              "runs": []
+            },
+            {
+              "name": "429 per-minute limit maps to rate_limit",
+              "class": "scripted-failure",
+              "reason": "scripts HTTP 429, which cannot be produced on demand",
+              "runs": []
+            },
+            {
+              "name": "duplicate x-request-id headers give no request id",
+              "class": "replay",
+              "runs": [
+                {
+                  "runtime": "typescript",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "999",
+                    "x-ratelimit-reset": "1798040760"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "call succeeded",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                },
+                {
+                  "runtime": "python",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "998",
+                    "x-ratelimit-reset": "1798040760"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "call succeeded",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "a documented $0 price inside the free allowance computes an estimated $0 (the allowance and its opt-in overage are in pricing.allowance)",
+              "class": "replay",
+              "runs": [
+                {
+                  "runtime": "typescript",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "999",
+                    "x-ratelimit-reset": "1798040820"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "call succeeded",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                },
+                {
+                  "runtime": "python",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "998",
+                    "x-ratelimit-reset": "1798040820"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "call succeeded",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "paths": {
+            "typescript": [
+              {
+                "name": "search path author",
+                "ok": false,
+                "detail": "0/40"
+              },
+              {
+                "name": "search path excerpts",
+                "ok": true,
+                "detail": "40/40"
+              },
+              {
+                "name": "search path providerFields.position",
+                "ok": true,
+                "detail": "40/40"
+              },
+              {
+                "name": "search path providerFields.siteName",
+                "ok": true,
+                "detail": "40/40"
+              },
+              {
+                "name": "search path publishedAt",
+                "ok": true,
+                "detail": "27/40"
+              },
+              {
+                "name": "search path results",
+                "ok": true,
+                "detail": "4/4"
+              },
+              {
+                "name": "search path title",
+                "ok": true,
+                "detail": "40/40"
+              },
+              {
+                "name": "search path url",
+                "ok": true,
+                "detail": "40/40"
+              }
+            ],
+            "python": [
+              {
+                "name": "search path author",
+                "ok": false,
+                "detail": "0/40"
+              },
+              {
+                "name": "search path excerpts",
+                "ok": true,
+                "detail": "40/40"
+              },
+              {
+                "name": "search path providerFields.position",
+                "ok": true,
+                "detail": "40/40"
+              },
+              {
+                "name": "search path providerFields.siteName",
+                "ok": true,
+                "detail": "40/40"
+              },
+              {
+                "name": "search path publishedAt",
+                "ok": true,
+                "detail": "27/40"
+              },
+              {
+                "name": "search path results",
+                "ok": true,
+                "detail": "4/4"
+              },
+              {
+                "name": "search path title",
+                "ok": true,
+                "detail": "40/40"
+              },
+              {
+                "name": "search path url",
+                "ok": true,
+                "detail": "40/40"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "contents",
+          "verified": false,
+          "passed": {
+            "typescript": false,
+            "python": false
+          },
+          "stopped": null,
+          "cases": [
+            {
+              "name": "fetch maps results and per-URL errors",
+              "class": "replay",
+              "runs": [
+                {
+                  "runtime": "typescript",
+                  "ok": false,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "2000",
+                    "x-ratelimit-remaining": "1998",
+                    "x-ratelimit-reset": "1798040880"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "request method",
+                      "ok": true
+                    },
+                    {
+                      "name": "request url",
+                      "ok": true
+                    },
+                    {
+                      "name": "request headers",
+                      "ok": true
+                    },
+                    {
+                      "name": "request body",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "call succeeded",
+                      "ok": true
+                    },
+                    {
+                      "name": "page statuses",
+                      "ok": false
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                },
+                {
+                  "runtime": "python",
+                  "ok": false,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "2000",
+                    "x-ratelimit-remaining": "1996",
+                    "x-ratelimit-reset": "1798040880"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "request method",
+                      "ok": true
+                    },
+                    {
+                      "name": "request url",
+                      "ok": true
+                    },
+                    {
+                      "name": "request headers",
+                      "ok": true
+                    },
+                    {
+                      "name": "request body",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "call succeeded",
+                      "ok": true
+                    },
+                    {
+                      "name": "page statuses",
+                      "ok": false
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "fetch rejects a provider option the spec does not declare",
+              "class": "local",
+              "reason": "nothing is sent; the offline suites run it",
+              "runs": []
+            }
+          ],
+          "paths": {
+            "typescript": [
+              {
+                "name": "contents path pages.0",
+                "ok": true,
+                "detail": "1/1"
+              },
+              {
+                "name": "contents path pages.0.content",
+                "ok": false,
+                "detail": "0/0"
+              },
+              {
+                "name": "contents path pages.0.finalUrl",
+                "ok": false,
+                "detail": "0/0"
+              },
+              {
+                "name": "contents path pages.0.publishedAt",
+                "ok": false,
+                "detail": "0/0"
+              },
+              {
+                "name": "contents path pages.0.title",
+                "ok": false,
+                "detail": "0/0"
+              },
+              {
+                "name": "contents path pages.0.url",
+                "ok": false,
+                "detail": "0/0"
+              },
+              {
+                "name": "contents path pages.1",
+                "ok": true,
+                "detail": "1/1"
+              },
+              {
+                "name": "contents path pages.1.errorCode",
+                "ok": true,
+                "detail": "2/2"
+              },
+              {
+                "name": "contents path pages.1.url",
+                "ok": true,
+                "detail": "2/2"
+              }
+            ],
+            "python": [
+              {
+                "name": "contents path pages.0",
+                "ok": true,
+                "detail": "1/1"
+              },
+              {
+                "name": "contents path pages.0.content",
+                "ok": false,
+                "detail": "0/0"
+              },
+              {
+                "name": "contents path pages.0.finalUrl",
+                "ok": false,
+                "detail": "0/0"
+              },
+              {
+                "name": "contents path pages.0.publishedAt",
+                "ok": false,
+                "detail": "0/0"
+              },
+              {
+                "name": "contents path pages.0.title",
+                "ok": false,
+                "detail": "0/0"
+              },
+              {
+                "name": "contents path pages.0.url",
+                "ok": false,
+                "detail": "0/0"
+              },
+              {
+                "name": "contents path pages.1",
+                "ok": true,
+                "detail": "1/1"
+              },
+              {
+                "name": "contents path pages.1.errorCode",
+                "ok": true,
+                "detail": "2/2"
+              },
+              {
+                "name": "contents path pages.1.url",
+                "ok": true,
+                "detail": "2/2"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schema": "live-conformance/1",
+      "provider": "tinyfish",
+      "at": "2026-12-23T16:50:30.276Z",
+      "mode": "live",
+      "runtimes": [
+        "typescript",
+        "python"
+      ],
+      "credits": 0,
+      "endpoints": [
+        {
+          "kind": "search",
+          "verified": true,
+          "passed": {
+            "typescript": true,
+            "python": true
+          },
+          "stopped": null,
+          "cases": [
+            {
+              "name": "search encodes a GET query with RFC 3986 unreserved characters only; runtime truncates to maxResults",
+              "class": "replay",
+              "runs": [
+                {
+                  "runtime": "typescript",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "999",
+                    "x-ratelimit-reset": "1798044420"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "request method",
+                      "ok": true
+                    },
+                    {
+                      "name": "request url",
+                      "ok": true
+                    },
+                    {
+                      "name": "request headers",
+                      "ok": true
+                    },
+                    {
+                      "name": "request body",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "call succeeded",
+                      "ok": true
+                    },
+                    {
+                      "name": "results returned",
+                      "ok": true,
+                      "soft": true,
+                      "detail": "2"
+                    },
+                    {
+                      "name": "request id",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                },
+                {
+                  "runtime": "python",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "998",
+                    "x-ratelimit-reset": "1798044420"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "request method",
+                      "ok": true
+                    },
+                    {
+                      "name": "request url",
+                      "ok": true
+                    },
+                    {
+                      "name": "request headers",
+                      "ok": true
+                    },
+                    {
+                      "name": "request body",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "call succeeded",
+                      "ok": true
+                    },
+                    {
+                      "name": "results returned",
+                      "ok": true,
+                      "soft": true,
+                      "detail": "2"
+                    },
+                    {
+                      "name": "request id",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "search date range becomes after_date and before_date",
+              "class": "replay",
+              "runs": [
+                {
+                  "runtime": "typescript",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "999",
+                    "x-ratelimit-reset": "1798044480"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "request method",
+                      "ok": true
+                    },
+                    {
+                      "name": "request url",
+                      "ok": true
+                    },
+                    {
+                      "name": "request body",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                },
+                {
+                  "runtime": "python",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "998",
+                    "x-ratelimit-reset": "1798044480"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "request method",
+                      "ok": true
+                    },
+                    {
+                      "name": "request url",
+                      "ok": true
+                    },
+                    {
+                      "name": "request body",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "research_paper search sends domain_type and joins authors",
+              "class": "replay",
+              "runs": [
+                {
+                  "runtime": "typescript",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "999",
+                    "x-ratelimit-reset": "1798044540"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "request method",
+                      "ok": true
+                    },
+                    {
+                      "name": "request url",
+                      "ok": true
+                    },
+                    {
+                      "name": "request body",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                },
+                {
+                  "runtime": "python",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "998",
+                    "x-ratelimit-reset": "1798044540"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "request method",
+                      "ok": true
+                    },
+                    {
+                      "name": "request url",
+                      "ok": true
+                    },
+                    {
+                      "name": "request body",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "429 with the free allowance exhausted maps to quota, not rate_limit",
+              "class": "scripted-failure",
+              "reason": "scripts HTTP 429, which cannot be produced on demand",
+              "runs": []
+            },
+            {
+              "name": "429 per-minute limit maps to rate_limit",
+              "class": "scripted-failure",
+              "reason": "scripts HTTP 429, which cannot be produced on demand",
+              "runs": []
+            },
+            {
+              "name": "duplicate x-request-id headers give no request id",
+              "class": "replay",
+              "runs": [
+                {
+                  "runtime": "typescript",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "999",
+                    "x-ratelimit-reset": "1798044600"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "call succeeded",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                },
+                {
+                  "runtime": "python",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "998",
+                    "x-ratelimit-reset": "1798044600"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "call succeeded",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "a documented $0 price inside the free allowance computes an estimated $0 (the allowance and its opt-in overage are in pricing.allowance)",
+              "class": "replay",
+              "runs": [
+                {
+                  "runtime": "typescript",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "999",
+                    "x-ratelimit-reset": "1798044660"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "call succeeded",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                },
+                {
+                  "runtime": "python",
+                  "ok": true,
+                  "status": 200,
+                  "credits": null,
+                  "requestId": true,
+                  "rateLimitHeaders": {
+                    "x-ratelimit-limit": "1000",
+                    "x-ratelimit-remaining": "998",
+                    "x-ratelimit-reset": "1798044660"
+                  },
+                  "checks": [
+                    {
+                      "name": "one request sent",
+                      "ok": true
+                    },
+                    {
+                      "name": "provider answered 2xx",
+                      "ok": true
+                    },
+                    {
+                      "name": "call succeeded",
+                      "ok": true
+                    },
+                    {
+                      "name": "cost within the SDK's bound",
+                      "ok": true,
+                      "detail": "$0.000000 of $0.000000"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "paths": {
+            "typescript": [
+              {
+                "name": "search path author",
+                "ok": true,
+                "detail": "10/50"
+              },
+              {
+                "name": "search path excerpts",
+                "ok": true,
+                "detail": "50/50"
+              },
+              {
+                "name": "search path providerFields.position",
+                "ok": true,
+                "detail": "50/50"
+              },
+              {
+                "name": "search path providerFields.siteName",
+                "ok": true,
+                "detail": "50/50"
+              },
+              {
+                "name": "search path publishedAt",
+                "ok": true,
+                "detail": "27/50"
+              },
+              {
+                "name": "search path results",
+                "ok": true,
+                "detail": "5/5"
+              },
+              {
+                "name": "search path title",
+                "ok": true,
+                "detail": "50/50"
+              },
+              {
+                "name": "search path url",
+                "ok": true,
+                "detail": "50/50"
+              }
+            ],
+            "python": [
+              {
+                "name": "search path author",
+                "ok": true,
+                "detail": "10/50"
+              },
+              {
+                "name": "search path excerpts",
+                "ok": true,
+                "detail": "50/50"
+              },
+              {
+                "name": "search path providerFields.position",
+                "ok": true,
+                "detail": "50/50"
+              },
+              {
+                "name": "search path providerFields.siteName",
+                "ok": true,
+                "detail": "50/50"
+              },
+              {
+                "name": "search path publishedAt",
+                "ok": true,
+                "detail": "27/50"
+              },
+              {
+                "name": "search path results",
+                "ok": true,
+                "detail": "5/5"
+              },
+              {
+                "name": "search path title",
+                "ok": true,
+                "detail": "50/50"
+              },
+              {
+                "name": "search path url",
+                "ok": true,
+                "detail": "50/50"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
